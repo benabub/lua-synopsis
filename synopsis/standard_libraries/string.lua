@@ -198,6 +198,13 @@ function string.gmatch(s: string, pattern: string)
 -- -- two
 -- -- three
 
+-- for symbol in string.gmatch("one", ".") do
+-- 	print(symbol)
+-- end
+-- -- o
+-- -- n
+-- -- e
+
 -------------------------------
 --         gsub
 -------------------------------

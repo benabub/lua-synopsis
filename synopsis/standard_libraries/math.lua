@@ -342,6 +342,8 @@ function math.tointeger(x: any) -> integer? | nil
 
 -- print(math.tointeger(3.0)) -- 3
 -- print(math.tointeger(3.5)) -- nil
+-- print(math.tointeger(3.2)) -- nil
+-- print(math.tointeger(3.9)) -- nil
 -- print(math.tointeger("3")) -- 3
 
 -------------------------------
