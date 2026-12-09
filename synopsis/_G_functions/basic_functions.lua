@@ -227,24 +227,34 @@ function xpcall(f: fun(...any):...unknown, msgh: function, arg1?: any, ...any)
 function select(index: integer|"#", ...any)
   -> any
 
-    If `index` is a number, returns all arguments after argument number
-    `index`; a negative number indexes from the end (`-1` is the last
-    argument). Otherwise, `index` must be the string `"#"`, and `select`
-    returns the total number of extra arguments it received.
+    Can do exatly 2 things:
+    - cutting from arg's list
+    or
+    - counting number of args
 
-[View documents](http://www.lua.org/manual/5.1/manual.html#pdf-select)
+    NB: the first arg is a control argument — it is never counted as data.
 
-index:
-    | "#"
+    Cutting:
+      If `index` is a number, returns all arguments after argument number `index`;
+      a negative number indexes from the end (`-1` is the last argument).
+
+    Counting:
+      If `index` is `"#"`, `select` returns the total number of extra arguments it received.
 ]]
 
+-- -- count
 -- print(select("#", 1, nil, "asd")) -- 3
+
+-- -- cut from beginning
 -- print(select(2, 1, nil, "asd")) -- nil     asd
---
+-- -- cut from end
+-- print(select(-1, 1, nil, "asd")) -- asd
+-- print(select(-2, 1, nil, "asd")) -- nil     asd
+
 -- local function get_last_item(...)
 -- 	return select(-1, ...)
 -- end
---
+-- --
 -- print(get_last_item(1, nil, 42)) -- 42
 
 -------------------------------

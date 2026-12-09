@@ -25,6 +25,9 @@ Negation (uppercase = NOT):
 
 Magic characters (escape with %):
   ( ) . % + - * ? [ ^ $
+  Examples:
+    %.   literal dot
+    .   any symbol
 
 Quantifiers:
   +   1 or more (greedy)

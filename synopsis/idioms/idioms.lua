@@ -162,3 +162,18 @@
 -- local t = { 1, 2, 3, 4 }
 -- reverse(t)
 -- print(table.concat(t, " ")) -- 4 3 2 1
+
+-------------------------------
+--         append to array
+-------------------------------
+--[[
+    `tab[#tab + 1] = v` appends without a function call.
+    Faster than `table.insert(t, v)` but less readable.
+
+    Use insert for clarity, t[#t+1] for hot loops.
+]]
+
+-- local tab = {}
+-- tab[#tab + 1] = "a"
+-- tab[#tab + 1] = "b"
+-- print(table.concat(tab, " ")) -- a b
