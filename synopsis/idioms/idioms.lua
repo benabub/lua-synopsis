@@ -16,6 +16,24 @@
 -- print(true and nil or "enything") -- enything (not nil!)
 
 -------------------------------
+--         iterate string
+-------------------------------
+--[[
+    Strings are not arrays. Use sub() for bytes,
+    or utf8.charpattern for UTF-8 characters.
+]]
+
+-- -- bytes
+-- local s = "abc"
+-- for i = 1, #s do
+-- 	print(s:sub(i, i)) -- a b c
+-- end
+-- -- UTF-8 characters
+-- for c in s:gmatch(utf8.charpattern) do
+-- 	print(c) -- a b c
+-- end
+
+-------------------------------
 --         default value
 -------------------------------
 --[[
@@ -72,6 +90,30 @@
 -- end
 -- print(func()) -- 1    2    3
 -- print((func())) -- 1
+
+-------------------------------
+--         empty table check
+-------------------------------
+--[[
+    next(t) == nil checks if a table is empty.
+    Works for both array and hash parts.
+
+    Do NOT use #t == 0 (only checks array part).
+    Do NOT use t == {} (always false: {} creates a new table with it's own hash).
+]]
+
+-- -- WRONG:
+-- local t = {}
+-- print(t == {}) -- false (different tables)
+
+-- -- RIGHT:
+-- local t = {}
+-- print(next(t) == nil) -- true
+
+-- -- hash part is not empty:
+-- local t = { name = "Alex" }
+-- print(next(t) == nil) -- false
+-- print(#t == 0) -- true (array part is empty, but table is not)
 
 -------------------------------
 --         empty table check

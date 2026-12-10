@@ -2,28 +2,19 @@
 --       pairs
 -------------------------------
 --[[
-function pairs(t: <T:table>)
-  -> fun(table: table<K, V>, index?: <K>):<K>, <V>
-  2. <T:table>
+    Lua has ONE table type that serves two roles:
+    array (list, 1..n) and dictionary (any keys).
 
-    If `t` has a metamethod `__pairs`, calls it with t as argument and returns
-    the first three results from the call.
-    Otherwise, returns three values: the
-    [next](http://www.lua.org/manual/5.1/manual.html#pdf-next) function, the
-    table `t`, and `nil`, so that the construction
+    pairs -> for the DICTIONARY role.
+    Iterates over ALL keys (array part AND hash part).
 
-    pairs() — iterates over all keys (both array and hash parts).
-    - Traversal order is random!
-    - nil is ignored.
+    Iterates over ALL keys of a table
+    (array part AND hash part).
 
-    for k,v in pairs(t) do body end
+    - order is random, not guaranteed
+    - nil values are skipped (key does not exist)
 
-    will iterate over all key–value pairs of table `t`.
-
-    See function [next](http://www.lua.org/manual/5.1/manual.html#pdf-next) for
-    the caveats of modifying the table during its traversal.
-
-[View documents](http://www.lua.org/manual/5.1/manual.html#pdf-pairs)
+    for k, v in pairs(t) do ... end
 ]]
 
 -- for k, v in pairs({ "a", 123, nil, 43 }) do
@@ -55,24 +46,19 @@ function pairs(t: <T:table>)
 --       ipairs
 -------------------------------
 --[[
-function ipairs(t: <T:table>)
-  -> fun(table: <V>[], i?: integer):integer, <V>
-  2. <T:table>
-  3. i: integer
+    Lua has ONE table type that serves two roles:
+    array (list, 1..n) and dictionary (any keys).
 
-    Returns three values (an iterator function, the table `t`, and `0`) so that
-    the construction
+    ipairs -> for the ARRAY role.
+    Iterates over integer keys 1, 2, 3... only.
 
-    ipairs — iterates over the array part (integer keys 1, 2, 3...).
-    - NB: Stops at the first nil.
-    - Does not iterate over hash part.
+    Iterates over the ARRAY part only (1, 2, 3...).
 
-    for i,v in ipairs(t) do body end
+    - order is guaranteed (1, 2, 3...)
+    - stops at the first nil
+    - does NOT touch the hash part
 
-    will iterate over the key–value pairs `(1,t[1]), (2,t[2]), ...`, up to
-    the first absent index.
-
-[View documents](http://www.lua.org/manual/5.1/manual.html#pdf-ipairs)
+    for i, v in ipairs(t) do ... end
 ]]
 
 -- for k, v in ipairs({ "a", 123, nil, 43 }) do
